@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Ganavi M, an aspiring Artificial Intelligence and Data Science engineer.">
+  <title>Ganavi M | AI &amp; DS Engineering Student</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --panel-light: #18233b;
+      --text: #eef3ff;
+      --muted: #a8b4cc;
+      --accent: #79e0c3;
+      --accent-2: #8ea7ff;
+      --line: rgba(255,255,255,.11);
+      --shadow: 0 20px 60px rgba(0,0,0,.25);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(142,167,255,.15), transparent 28rem),
+        radial-gradient(circle at 8% 30%, rgba(121,224,195,.10), transparent 25rem),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1080px, calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(11,16,32,.82); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .brand { font-weight: 800; letter-spacing: .04em; font-size: 1.05rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 24px; color: var(--muted); font-size: .92rem; }
+    .nav-links a:hover, .text-link:hover { color: var(--accent); }
+    .hero { min-height: 610px; display: grid; grid-template-columns: 1.35fr .85fr; align-items: center; gap: 50px; padding-top: 75px; padding-bottom: 85px; }
+    .eyebrow { color: var(--accent); text-transform: uppercase; letter-spacing: .17em; font-size: .76rem; font-weight: 750; }
+    h1 { font-size: clamp(2.8rem, 7vw, 5.2rem); line-height: 1.06; letter-spacing: -.055em; margin: 17px 0 20px; }
+    h1 span { color: var(--accent); }
+    .hero-copy { color: var(--muted); max-width: 610px; font-size: 1.08rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 30px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; padding: 12px 19px; border-radius: 10px; font-weight: 700; font-size: .92rem; transition: transform .2s, background .2s; }
+    .button:hover { transform: translateY(-2px); }
+    .primary { background: var(--accent); color: #071711; }
+    .secondary { border: 1px solid var(--line); background: rgba(255,255,255,.04); }
+    .profile-card { padding: 30px; border: 1px solid var(--line); background: linear-gradient(145deg, rgba(24,35,59,.95), rgba(18,26,46,.85)); border-radius: 24px; box-shadow: var(--shadow); }
+    .avatar { width: 86px; height: 86px; display: grid; place-items: center; border-radius: 24px; color: #071711; background: linear-gradient(135deg, var(--accent), var(--accent-2)); font-size: 2rem; font-weight: 900; margin-bottom: 23px; }
+    .profile-card h2 { font-size: 1.35rem; margin-bottom: 5px; }
+    .profile-card p { color: var(--muted); font-size: .93rem; }
+    .profile-line { border-top: 1px solid var(--line); margin-top: 22px; padding-top: 17px; display: flex; justify-content: space-between; gap: 12px; font-size: .88rem; }
+    .profile-line span:first-child { color: var(--muted); }
+    section { padding: 76px 0; }
+    .section-heading { margin-bottom: 30px; }
+    .section-heading h2 { font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.035em; margin-top: 7px; }
+    .section-heading p { color: var(--muted); max-width: 650px; margin-top: 8px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 22px; }
+    .panel { border: 1px solid var(--line); background: rgba(18,26,46,.78); border-radius: 18px; padding: 26px; }
+    .panel p { color: var(--muted); }
+    .facts { display: grid; gap: 14px; }
+    .fact { padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+    .fact:last-child { border: 0; padding-bottom: 0; }
+    .fact small { display: block; color: var(--muted); margin-bottom: 3px; }
+    .fact strong { font-size: .98rem; }
+    .skills-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+    .skill { background: var(--panel); border: 1px solid var(--line); border-radius: 15px; padding: 20px; }
+    .skill .symbol { color: var(--accent); font-size: 1.3rem; font-weight: 800; }
+    .skill h3 { margin: 8px 0 3px; font-size: 1.02rem; }
+    .skill p { color: var(--muted); font-size: .86rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+    .project { position: relative; overflow: hidden; }
+    .project::before { content: ""; position: absolute; width: 130px; height: 130px; border-radius: 50%; background: rgba(121,224,195,.08); right: -40px; top: -45px; }
+    .project-tag { display: inline-block; color: var(--accent); background: rgba(121,224,195,.09); border: 1px solid rgba(121,224,195,.18); padding: 4px 9px; border-radius: 999px; font-size: .75rem; margin-bottom: 13px; }
+    .project h3 { font-size: 1.25rem; margin-bottom: 8px; }
+    .project p { color: var(--muted); font-size: .93rem; }
+    .project .hint { margin-top: 15px; color: #dce5f8; font-size: .82rem; }
+    .learning { display: flex; align-items: center; justify-content: space-between; gap: 24px; background: linear-gradient(110deg, rgba(121,224,195,.12), rgba(142,167,255,.12)); border: 1px solid var(--line); border-radius: 20px; padding: 28px; }
+    .learning p { color: var(--muted); max-width: 650px; margin-top: 6px; }
+    .contact-card { text-align: center; padding: 42px 25px; }
+    .contact-card p { max-width: 570px; margin: 10px auto 23px; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .85rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; min-height: auto; gap: 30px; padding-top: 65px; }
+      .profile-card { max-width: 460px; }
+      .about-grid { grid-template-columns: 1fr; }
+      .skills-grid { grid-template-columns: repeat(2, 1fr); }
+      .nav-links { gap: 13px; font-size: .82rem; }
+      .learning { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 480px) {
+      .container { width: min(100% - 28px, 1080px); }
+      nav { align-items: flex-start; flex-direction: column; padding: 15px 0; }
+      .nav-links { width: 100%; justify-content: space-between; }
+      .project-grid { grid-template-columns: 1fr; }
+      .skills-grid { gap: 10px; }
+      .skill { padding: 15px; }
+      section { padding: 58px 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="container" aria-label="Main navigation">
+      <a class="brand" href="#home">GANAVI<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="container hero" id="home">
+      <div>
+        <p class="eyebrow">Aspiring AI &amp; Data Science Engineer</p>
+        <h1>Hi, I'm<br><span>Ganavi M.</span></h1>
+        <p class="hero-copy">
+          I'm a second-year Artificial Intelligence and Data Science engineering student
+          who enjoys learning how technology can solve real-world problems. I'm building
+          my programming skills one project at a time.
+        </p>
+        <div class="hero-actions">
+          <a class="button primary" href="#projects">Explore my work</a>
+          <a class="button secondary" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Student profile">
+        <div class="avatar" aria-hidden="true">GM</div>
+        <h2>Ganavi M</h2>
+        <p>AI &amp; DS Engineering Student</p>
+        <div class="profile-line"><span>Currently studying</span><strong>2nd Year</strong></div>
+        <div class="profile-line"><span>College</span><strong>Sambhram Institute of Technology</strong></div>
+        <div class="profile-line"><span>Focus</span><strong>Learning &amp; Building</strong></div>
+      </aside>
+    </header>
+
+    <section id="about">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">A little about me</p>
+          <h2>Curious mind. Growing skills.</h2>
+        </div>
+        <div class="about-grid">
+          <div class="panel">
+            <p>
+              I am currently pursuing my second year in Artificial Intelligence and
+              Data Science (AI&amp;DS) at Sambhram Institute of Technology. I have
+              basic knowledge of Python, C, and Java, and I have completed mini
+              projects using Python and Java.
+              <br><br>
+              I enjoy exploring new technologies, improving my problem-solving
+              approach, and turning what I learn into practical projects. I am
+              looking forward to gaining more hands-on experience and growing as
+              an engineer.
+            </p>
+          </div>
+          <div class="panel facts">
+            <div class="fact"><small>Education</small><strong>2nd Year – AI &amp; Data Science</strong></div>
+            <div class="fact"><small>Institution</small><strong>Sambhram Institute of Technology</strong></div>
+            <div class="fact"><small>Programming languages</small><strong>Python · C · Java</strong></div>
+            <div class="fact"><small>Current goal</small><strong>Learn, practise, and build</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">What I'm learning</p>
+          <h2>Technical skills</h2>
+          <p>My current programming foundation and areas I'm developing further.</p>
+        </div>
+        <div class="skills-grid">
+          <article class="skill"><div class="symbol">Py</div><h3>Python</h3><p>Basic programming and mini-project development</p></article>
+          <article class="skill"><div class="symbol">C</div><h3>C Programming</h3><p>Fundamentals of programming and logic</p></article>
+          <article class="skill"><div class="symbol">Ja</div><h3>Java</h3><p>Core concepts and mini-project development</p></article>
+          <article class="skill"><div class="symbol">AI</div><h3>AI &amp; Data Science</h3><p>Academic foundation and ongoing learning</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="container">
+        <div class="section-heading">
+          <p class="eyebrow">Things I've built</p>
+          <h2>Mini projects</h2>
+          <p>Small projects that have helped me practise programming and apply concepts.</p>
+        </div>
+        <div class="project-grid">
+          <article class="panel project">
+            <span class="project-tag">Python</span>
+            <h3>Python Mini Project</h3>
+            <p>A mini project developed using Python as part of my programming practice. It helped me apply Python concepts and strengthen my coding fundamentals.</p>
+            <p class="hint">Add your project name, purpose, and GitHub link here.</p>
+          </article>
+          <article class="panel project">
+            <span class="project-tag">Java</span>
+            <h3>Java Mini Project</h3>
+            <p>A mini project developed using Java to practise object-oriented programming and improve my understanding of building applications.</p>
+            <p class="hint">Add your project name, purpose, and GitHub link here.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="learning">
+          <div>
+            <p class="eyebrow">My mindset</p>
+            <h2>Always learning. Always improving.</h2>
+            <p>I'm focused on strengthening my programming fundamentals, improving my problem-solving skills, and gaining practical experience through projects and collaboration.</p>
+          </div>
+          <a class="button secondary" href="#contact">Let's connect</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="panel contact-card">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's connect!</h2>
+          <p>I'm open to connecting with fellow learners, exploring opportunities, and learning from people in the tech community.</p>
+          <div class="contact-links">
+            <!-- Replace the placeholder links below with your real profile URLs. -->
+            <a class="button primary" href="mailto:your.email@example.com">Email me</a>
+            <a class="button secondary" href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="button secondary" href="https://github.com/" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">© <span id="year">2026</span> Ganavi M. Built with HTML &amp; CSS.</div>
+  </footer>
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
